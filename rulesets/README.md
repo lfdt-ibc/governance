@@ -55,9 +55,9 @@ this repository is, apply the files with the import or `PUT` commands above.
 
 ## Current state (read 2026-12-15)
 
-Sixteen rulesets are live and each file here matches one of them: one
-organization ruleset inherited by every repository, and fifteen defined on
-`ibc`, `ibc-contracts` and `ibc-go`. There is no classic branch protection on
+Fifteen rulesets are live and each file here matches one of them: one
+organization ruleset inherited by every repository, and fourteen defined on
+`ibc`, `ibc-contracts` and `ibc-go` (three, five and six). There is no classic branch protection on
 any of the five repositories.
 
 Both `.github` and `governance` have no rulesets of their own. The
