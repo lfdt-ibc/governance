@@ -20,12 +20,38 @@ Settings read back from the API carry extra fields (`id`, `source`,
 `source_type`, `node_id`, timestamps, `_links`, `current_user_can_bypass`).
 They are not accepted on import and are left out here.
 
-To refresh every file from the live state, run [`export.sh`](export.sh) and
-read the diff:
+## Keeping the files and GitHub in step
+
+Nothing applies these files automatically and nothing applies GitHub's side
+back to them, so the two drift apart as soon as someone edits a ruleset in the
+web UI. Two scripts:
 
 ```sh
-sh rulesets/export.sh
+sh rulesets/drift.sh    # report where the files and the live rulesets differ
+sh rulesets/export.sh   # overwrite the files with the live rulesets
 ```
+
+[`drift.sh`](drift.sh) exports the live state to a temporary directory and
+compares it with what is committed here, without touching the working tree. It
+prints one line per file that differs, each with a diff, and exits 0 when
+everything matches and 1 when it does not, so it can be run as a check. Pass
+`-q` for the file list without the diffs.
+
+```
+changed  ibc-go/main.json
+  @@ -32,7 +32,7 @@
+  -        "required_approving_review_count": 1,
+  +        "required_approving_review_count": 2,
+```
+
+`added` means a ruleset is live on GitHub with no file here, `deleted` that a
+file here has no live ruleset, and `changed` that both exist and differ, with
+`-` this repository and `+` GitHub.
+
+When it reports drift, decide which side is right. If GitHub is, run
+[`export.sh`](export.sh), read `git diff`, and update the tables below to match
+— `drift.sh` compares only the JSON, so the prose here goes stale silently. If
+this repository is, apply the files with the import or `PUT` commands above.
 
 ## Current state (read 2026-12-15)
 
@@ -150,5 +176,5 @@ nothing once `update` is restricted.
   one off is a reviewable act rather than a silent bypass.
 
 - **These files are a record, not the source of truth.** Nothing applies them
-  automatically and nothing checks that they still match. Re-run
-  `export.sh` before trusting them.
+  automatically, and a ruleset edited in the web UI will not be reflected here
+  until someone re-exports it. Run `drift.sh` before trusting them.
