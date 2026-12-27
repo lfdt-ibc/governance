@@ -42,7 +42,13 @@ teams:
     maintainers:
       - ryjones
       - victorlepri
-    members: []
+    members:
+      - aljo242
+      - dhfang
+      - gjermundgaraba
+      - mattac21
+      - srdtrk
+      - swift1337
 
 repositories:
   - name: .github
